@@ -363,6 +363,9 @@ class WP_Categories_to_Tags extends WP_Importer {
 					$this->_convert_term( array( 'term_id' => $category->term_id, 'taxonomy' => 'category', 'term_taxonomy_id' => $category->term_taxonomy_id ), $term_info['term_taxonomy_id'] );
 				}
 
+				// Recalculate tag count.
+				wp_update_term_count_now( array( $term_info['term_id'] ), $convert_to );
+
 				echo __( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
 			}
 		}
@@ -416,6 +419,9 @@ class WP_Categories_to_Tags extends WP_Importer {
 				}
 
 				$this->_convert_term( array( 'term_id' => $tag->term_id, 'taxonomy' => 'post_tag', 'term_taxonomy_id' => $tag->term_taxonomy_id ), $term_info['term_taxonomy_id'] );
+
+				// Recalculate category count.
+				wp_update_term_count_now( array( $term_info['term_id'] ), $convert_to );
 
 				echo __( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
 			}
