@@ -299,7 +299,23 @@ class WP_Categories_to_Tags extends WP_Importer {
 
 		echo '</ul>';
 	}
-
+    /**
+     * @function
+     * @description Recalculates number of posts assigned to each term.
+     * - This is a PHP basic implementation of the [wp term recount](https://developer.wordpress.org/cli/commands/term/recount) command.
+     • - Simply calls the ​[wp_update_term_count_now](https://developer.wordpress.org/reference/functions/wp_update_term_count_now) function for all terms.
+     • @param $taxonomy The taxonomy to recount, e.g. 'category', 'post_tag', ..
+	 */
+     function wp_term_recount($taxonomy) {
+         wp_update_term_count_now(
+            get_terms(array(
+                 'taxonomy' => $taxonomy,
+                 'fields' => 'ids',
+                 'hide_empty' => false,
+             )), 
+            $taxonomy
+         );
+     }
 	function convert_categories() {
 		global $wpdb;
 
@@ -369,6 +385,7 @@ class WP_Categories_to_Tags extends WP_Importer {
 
 		echo '</ul>';
 		echo '<p>' . sprintf( __( 'We&#8217;re all done here, but you can always <a href="%s">convert more</a>.', 'wpcat2tag-importer' ), admin_url( 'admin.php?import=wpcat2tag&amp;tab=cats' ) ) . '</p>';
+		wp_term_recount('category');
 	}
 
 	function convert_tags() {
@@ -423,6 +440,7 @@ class WP_Categories_to_Tags extends WP_Importer {
 
 		echo '</ul>';
 		echo '<p>' . sprintf( __( 'We&#8217;re all done here, but you can always <a href="%s">convert more</a>.', 'wpcat2tag-importer' ), admin_url( 'admin.php?import=wpcat2tag&amp;tab=tags' ) ) . '</p>';
+		wp_term_recount('post_tag');
 	}
 
 	/**
